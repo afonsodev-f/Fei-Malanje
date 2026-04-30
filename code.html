@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fei-Malanje</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0056b3",
+                        "primary-hover": "#004494",
+                        "primary-light": "#e6f0ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#85145a",
+                        "inverse-surface": "#27313f",
+                        "surface": "#f8f9ff",
+                        "surface-container-high": "#dee9fc",
+                        "secondary-fixed": "#ffd8e7",
+                        "secondary-container": "#fc79bd",
+                        "outline-variant": "#cfc2d6",
+                        "on-tertiary-fixed-variant": "#4f4062",
+                        "on-secondary-container": "#76014e",
+                        "surface-container": "#e6eeff",
+                        "surface-variant": "#d9e3f6",
+                        "on-background": "#121c2a",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#9c48ea",
+                        "tertiary-fixed": "#eddcff",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9ff",
+                        "surface-dim": "#d0dbed",
+                        "inverse-primary": "#ddb7ff",
+                        "on-surface": "#121c2a",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#7e6e92",
+                        "secondary": "#a43073",
+                        "on-error": "#ffffff",
+                        "primary": "#8127cf",
+                        "on-surface-variant": "#4d4354",
+                        "on-secondary-fixed": "#3d0026",
+                        "tertiary": "#655579",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#221534",
+                        "on-primary-container": "#fffbff",
+                        "surface-tint": "#842bd2",
+                        "on-primary-fixed": "#2c0051",
+                        "outline": "#7e7385",
+                        "primary-fixed": "#f0dbff",
+                        "tertiary-fixed-dim": "#d2bfe8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "80px",
+                        "base": "8px",
+                        "card-padding": "24px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "button": ["Inter"],
+                        "label-bold": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animação do Slider de Fundo */
+        @keyframes slide {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+
+            5%,
+            30% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+
+            35%,
+            95% {
+                opacity: 0;
+            }
+        }
+
+        .hero-bg-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg-slider img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: slide 15s infinite;
+        }
+
+        .hero-bg-slider img:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .hero-bg-slider img:nth-child(3) {
+            animation-delay: 10s;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.6));
+            z-index: 1;
+        }
+
+        /* Animação do Marquee */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-container:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Menu Mobile Styles */
+        #mobile-menu {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+            visibility: hidden;
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .mobile-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .mobile-link:active {
+            color: #0056b3;
+        }
+
+        /* Fundo Tech Global */
+        .tech-bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            background-image:
+                linear-gradient(to right, rgba(0, 86, 179, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 86, 179, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .dark .tech-bg-pattern {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .tech-bg-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -19;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(circle, rgba(0, 86, 179, 0.08) 0%, transparent 70%);
+            filter: blur(80px);
+        }
+
+        .glow-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+            filter: blur(80px);
+        }
+
+        .dark .glow-1 {
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .dark .glow-2 {
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+        }
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+        * {
+            font-family: "Geist", sans-serif;
+        }
+
+        @keyframes scroll-up {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .animate-scroll-up-1 {
+            animation: scroll-up 25s linear infinite;
+        }
+
+        .animate-scroll-up-2 {
+            animation: scroll-up 30s linear infinite;
+        }
+
+        .animate-scroll-up-3 {
+            animation: scroll-up 20s linear infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-200 transition-colors duration-300">
+
+    <!-- Elementos de Fundo Tech Global -->
+    <div class="tech-bg-pattern"></div>
+    <div class="tech-bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <!-- Menu de Navegação Superior -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-100 dark:border-slate-800 shadow-[0px_4px_20px_rgba(0,86,179,0.08)]">
+        <div class="flex justify-between items-center h-20 px-4 md:px-8 max-w-[1280px] mx-auto">
+            <div class="flex items-center gap-2">
+                <img class="w-10 md:w-14" src="logo2.png" alt="Logo">
+            </div>
+
+            <!-- Desktop Links -->
+            <div
+                class="hidden md:flex items-center space-x-8 font-['Plus_Jakarta_Sans'] text-sm font-medium tracking-tight">
+                <a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 pb-1"
+                    href="#">Inicio</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    href="#">Vencedores</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    href="#">Eventos</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    href="#">Blogs</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    href="#">Escola</a>
+            </div>
+
+            <!-- Desktop Buttons & Theme Toggle -->
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <div class="hidden sm:flex items-center space-x-2 md:space-x-4">
+                    <button
+                        class="px-4 md:px-6 py-2 rounded-full font-button text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all active:scale-95 text-sm">
+                        Entrar
+                    </button>
+                    <button
+                        class="px-4 md:px-6 py-2 bg-primary text-on-primary rounded-full font-button shadow-lg shadow-blue-500/20 hover:bg-primary-hover transition-all active:scale-95 text-sm">
+                        Criar Conta
+                    </button>
+                </div>
+
+                <button
+                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                    <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+                </button>
+
+                <!-- Hamburger Button (Mobile Only) -->
+                <button id="menu-btn"
+                    class="md:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                    onclick="toggleMenu()">
+                    <span class="material-symbols-outlined text-2xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 top-20 z-40 bg-slate-50 dark:bg-slate-900 md:hidden flex flex-col p-8 space-y-6 shadow-2xl border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-col space-y-4">
+                <a href="#"
+                    class="text-xl font-bold text-blue-600 border-l-4 border-blue-600 pl-4 py-3 bg-blue-100/50 dark:bg-blue-900/30 rounded-r-xl transition-all">Inicio</a>
+                <a href="#"
+                    class="text-xl font-medium text-slate-700 dark:text-slate-200 pl-4 py-3 hover:text-blue-600 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition-all">Vencedores</a>
+                <a href="#"
+                    class="text-xl font-medium text-slate-700 dark:text-slate-200 pl-4 py-3 hover:text-blue-600 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition-all">Eventos</a>
+                <a href="#"
+                    class="text-xl font-medium text-slate-700 dark:text-slate-200 pl-4 py-3 hover:text-blue-600 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition-all">Blogs</a>
+                <a href="#"
+                    class="text-xl font-medium text-slate-700 dark:text-slate-200 pl-4 py-3 hover:text-blue-600 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition-all">Escola</a>
+            </div>
+
+            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col space-y-4">
+                <button
+                    class=" py-2 px-4 rounded-2xl font-bold text-blue-600 border-2 border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all">
+                    Entrar na Conta
+                </button>
+                <button
+                    class=" py-2 px-4 rounded-2xl font-bold text-white bg-blue-600 shadow-xl shadow-blue-600/30 hover:bg-blue-700 transition-all">
+                    Começar Agora
+                </button>
+            </div>
+
+            <div class="mt-auto pb-12 text-center">
+                <p class="text-slate-400 text-sm mb-4 italic">Festival de Informática de Malanje</p>
+                <div class="flex justify-center gap-6">
+                    <span class="material-symbols-outlined text-slate-400">share</span>
+                    <span class="material-symbols-outlined text-slate-400">language</span>
+                    <span class="material-symbols-outlined text-slate-400">help</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero (Destaque) -->
+    <section
+        class="relative pt-32 md:pt-48 pb-20 md:pb-32 px-4 md:px-8 overflow-hidden bg-slate-950 min-h-[70vh] md:min-h-[80vh] flex items-center">
+        <!-- Slider de Fundo -->
+        <div class="hero-bg-slider">
+            <img data-alt="Estudantes colaborando" src="2 (1).jpg" />
+            <img data-alt="Pessoa estudando online" src="23324.jpg" />
+            <img data-alt="Ambiente de aprendizado moderno" src="ai-technology-human-interaction.jpg" />
+        </div>
+
+        <!-- Overlay -->
+        <div class="hero-overlay"></div>
+
+        <div class="max-w-[1280px] mx-auto flex flex-col items-center text-center relative z-10 w-full">
+            <div class="mb-12 max-w-3xl px-2">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600/20 text-blue-400 font-bold text-sm mb-6 backdrop-blur-md border border-blue-500/20">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                    EDIÇÃO 2026 EM BREVE
+                </div>
+                <h1 class="font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-6 drop-shadow-lg leading-tight">
+                    Festival de Informática de Malanje
+                </h1>
+                <h2 class="font-bold text-xl md:text-2xl lg:text-xl text-white mb-6 drop-shadow-lg leading-snug">
+                    Num festival de informática, inovar é criar, experimentar e transformar conhecimento em <span
+                        class="text-blue-400">impacto real</span>
+                </h2>
+
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
+                    <button
+                        class="px-8 py-3 rounded-full bg-primary-hover text-on-primary font-button text-base md:text-lg shadow-xl shadow-blue-500/25 active:scale-95 transition-all hover:bg-primary-hover w-full sm:w-auto">
+                        Começar Agora
+                    </button>
+                    <div
+                        class="flex items-center justify-center gap-3 px-6 py-2 rounded-full cursor-pointer hover:bg-white/10 transition-colors backdrop-blur-sm border border-white/5 w-full sm:w-auto">
+                        <div
+                            class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/10 shadow-md text-blue-400">
+                            <span class="material-symbols-outlined text-xl md:text-2xl"
+                                style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        </div>
+                        <span class="font-button text-slate-200 text-sm md:text-base">Ver Vídeo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marquee de Parceiros -->
+            <div class="w-full mb-4 md:mb-8 overflow-hidden marquee-container py-4 md:py-6 ">
+                <div class="animate-marquee whitespace-nowrap flex items-center gap-10 md:gap-16">
+                    <!-- Lista de Parceiros (Duplicada para loop infinito) -->
+                    <div class="flex items-center gap-10 md:gap-16">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity" src="unitel.png"
+                            alt="Unitel">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity"
+                            src="AOML-2010-01-21-removebg-preview.png" alt="AOML">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity" src="mediateca.png"
+                            alt="Mediateca">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity"
+                            src="Televis%C3%A3o_P%C3%BAblica_de_Angola_2022.svg" alt="TPA">
+                    </div>
+                    <div class="flex items-center gap-10 md:gap-16">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity" src="unitel.png"
+                            alt="Unitel">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity"
+                            src="AOML-2010-01-21-removebg-preview.png" alt="AOML">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity" src="mediateca.png"
+                            alt="Mediateca">
+                        <img class="w-20 md:w-28 opacity-80 hover:opacity-100 transition-opacity"
+                            src="Televis%C3%A3o_P%C3%BAblica_de_Angola_2022.svg" alt="TPA">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Barra de Pesquisa -->
+    <section class="px-8 -mt-10 relative z-20">
+        <div
+            class="max-w-[1000px] mx-auto bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-[0px_20px_40px_rgba(129,39,207,0.1)] border border-outline-variant/30 dark:border-slate-800 transition-colors">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                <div
+                    class="flex items-center gap-3 px-4 border-r border-outline-variant/30 dark:border-slate-800 last:border-0">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">search</span>
+                    <input
+                        class="w-full border-0 focus:ring-0 text-sm font-body-sm text-on-surface dark:text-slate-200 placeholder:text-on-surface-variant dark:placeholder:text-slate-500 bg-transparent"
+                        placeholder="O que você quer aprender?" type="text" />
+                </div>
+                <div
+                    class="flex items-center gap-3 px-4 border-r border-outline-variant/30 dark:border-slate-800 last:border-0">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">category</span>
+                    <select
+                        class="w-full border-0 focus:ring-0 text-sm font-body-sm text-on-surface dark:text-slate-200 bg-transparent">
+                        <option class="dark:bg-slate-900">Categorias</option>
+                        <option class="dark:bg-slate-900">Design</option>
+                        <option class="dark:bg-slate-900">Desenvolvimento</option>
+                        <option class="dark:bg-slate-900">Negócios</option>
+                    </select>
+                </div>
+                <div
+                    class="flex items-center gap-3 px-4 border-r border-outline-variant/30 dark:border-slate-800 last:border-0">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">grade</span>
+                    <select
+                        class="w-full border-0 focus:ring-0 text-sm font-body-sm text-on-surface dark:text-slate-200 bg-transparent">
+                        <option class="dark:bg-slate-900">Nível</option>
+                        <option class="dark:bg-slate-900">Iniciante</option>
+                        <option class="dark:bg-slate-900">Intermediário</option>
+                        <option class="dark:bg-slate-900">Avançado</option>
+                    </select>
+                </div>
+                <button
+                    class="w-full bg-primary text-on-primary py-3 rounded-xl font-button hover:bg-primary-hover transition-colors">
+                    Pesquisa
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Quem Somos (Moderno) -->
+    <section class="py-24 px-8 bg-white dark:bg-slate-950 overflow-hidden">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Coluna da Esquerda: Visual -->
+                <div class="relative">
+                    <div class="relative z-10 grid grid-cols-2 gap-4">
+                        <div class="space-y-4 pt-12">
+                            <div
+                                class="rounded-2xl overflow-hidden shadow-2xl transform hover:-translate-y-2 transition-transform duration-500">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop"
+                                    alt="Equipe Etech" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="bg-blue-600 p-8 rounded-2xl text-white shadow-xl">
+                                <p class="text-4xl font-bold mb-2">+10</p>
+                                <p class="text-sm opacity-90 uppercase tracking-wider font-semibold">Anos de Experiência
+                                </p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-slate-100 dark:bg-slate-800 p-8 rounded-2xl shadow-inner">
+                                <p class="text-4xl font-bold text-blue-600 mb-2">+5k</p>
+                                <p
+                                    class="text-sm text-slate-600 dark:text-slate-400 uppercase tracking-wider font-semibold">
+                                    Alunos Formados</p>
+                            </div>
+                            <div
+                                class="rounded-2xl overflow-hidden shadow-2xl transform hover:-translate-y-2 transition-transform duration-500">
+                                <img src="about3.jpeg" alt="Ambiente de Inovação" class="w-full h-80 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Elementos Decorativos -->
+                    <div
+                        class="absolute -top-10 -left-10 w-40 h-40 bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl -z-10">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -right-10 w-60 h-60 bg-purple-100 dark:bg-purple-900/10 rounded-full blur-3xl -z-10">
+                    </div>
+                </div>
+
+                <!-- Coluna da Direita: Conteúdo -->
+                <div class="space-y-8">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold text-sm">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        CONHEÇA NOSSA HISTÓRIA
+                    </div>
+
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-tight">
+                        Liderando a Revolução Digital em <span class="text-blue-600">Malanje</span>
+                    </h2>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                        O Governo Provincial de Malanje e o Gabinete Provincial da Educação assumiram o compromisso de
+                        dar vida a um projeto que inspira e valoriza o talento juvenil: o Festival Escolar de
+                        Informática.
+                        O Festival reune estudantes de todo o país para celebrar criatividade, tecnologia e inovação.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/20">
+                                <span class="material-symbols-outlined">rocket_launch</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Nossa Missão</h4>
+                                <p class="text-sm text-slate-500">Impulsionar o ecossistema tecnológico regional através
+                                    da educação.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-blue-600 shadow-lg">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Nossa Visão</h4>
+                                <p class="text-sm text-slate-500">Ser a principal referência em festivais de TI do país
+                                    até 2027.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 flex flex-wrap gap-4">
+                        <button
+                            class="px-4 py-2 bg-blue-600 text-white rounded-full font-bold shadow-xl shadow-blue-600/30 hover:bg-blue-700 transition-all transform hover:scale-105">
+                            Saiba Mais Sobre Nós
+                        </button>
+                        <div
+                            class="flex items-center gap-4 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors cursor-pointer">
+                            <div
+                                class="w-10 h-10 rounded-full overflow-hidden border-2 border-white dark:border-slate-800">
+                                <img src="1.jpeg" alt="Diretor" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold dark:text-white">Eng. Ismael Romário</p>
+                                <p class="text-xs text-slate-500">Diretor do Festival</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-[1280px] mx-auto mb-4">
+
+        <h1 class="text-3xl font-semibold text-center mx-auto">4@ Edição do Festival</h1>
+        <p class="text-sm text-slate-500 text-center mt-2 max-w-lg mx-auto">Escolar. data 4-5 de Maio de 2026...</p>
+
+        <div class="flex items-center gap-6 h-[400px] w-full max-w-7xl mt-10 mx-auto">
+            <div class="relative rounded-xl  group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+                <img class="h-full w-full rounded-xl  object-cover object-center" src="2 (1).jpg" alt="image">
+                <div
+                    class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <h1 class="text-3xl">inovação</h1>
+                    <p class="text-sm">A inovação é o motor que transforma ideias em soluções digitais,
+                        conectando criatividade e tecnologia para construir o futuro.</p>
+
+                </div>
+            </div>
+            <div class="relative rounded-xl  group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+                <img class="h-full w-full rounded-xl  object-cover object-right" src="about3.jpeg" alt="image">
+                <div
+                    class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <h1 class="text-3xl">Tecnologia</h1>
+                    <p class="text-sm">A inovação nasce quando a tecnologia encontra a criatividade e gera soluções para
+                        os desafios do amanhã.</p>
+
+                </div>
+            </div>
+            <div class="relative rounded-xl  group flex-grow transition-all w-56 h-[400px] duration-500 hover:w-full">
+                <img class="h-full w-full rounded-xl object-cover object-center" src="2 (1).jpg" alt="image">
+                <div
+                    class="absolute inset-0 flex flex-col justify-end p-10 text-white bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <h1 class="text-3xl">Mundo digital</h1>
+                    <p class="text-sm">Mais do que tecnologia, inovação é pensar diferente e criar novas possibilidades
+                        para o mundo digital.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Moderna (Full Screen) -->
+    <section class="relative py-32 mt-20 overflow-hidden bg-slate-950 flex items-center min-h-[500px]">
+        <!-- Imagem de Fundo Tech -->
+        <div class="absolute inset-0 z-0">
+            <img src="person-wearing-high-tech-vr-glasses-while-surrounded-by-bright-blue-neon-colors (1).jpg"
+                alt="Tecnologia de Fundo" class="w-full h-full object-cover opacity-40">
+            <!-- Overlay de Gradiente -->
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"></div>
+        </div>
+
+        <div class="max-w-[1280px] mx-auto px-8 relative z-10 w-full">
+            <div class="max-w-3xl">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600/20 text-blue-400 font-bold text-sm mb-6 backdrop-blur-md border border-blue-500/20">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                    EDIÇÃO 2026 EM BREVE
+                </div>
+
+                <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Pronto para Moldar o <br>
+                    <span class="text-blue-500">Futuro da Tecnologia?</span>
+                </h2>
+
+                <p class="text-xl text-slate-300 mb-10 max-w-xl leading-relaxed">
+                    Junte-se a milhares de mentes brilhantes no Festival de Informática de Malanje. Aprenda, conecte-se
+                    e transforme suas ideias em realidade digital.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button
+                        class="px-4 py-2 bg-blue-600 text-white rounded-full font-bold shadow-2xl shadow-blue-600/40 hover:bg-blue-700 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                        Inscreva-se Agora
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-white/10 text-white rounded-full font-bold backdrop-blur-md border border-white/10 hover:bg-white/20 transition-all flex items-center justify-center gap-2">
+                        Ver Agenda
+                        <span class="material-symbols-outlined">calendar_today</span>
+                    </button>
+                </div>
+
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="flex -space-x-3">
+                        <img class="w-10 h-10 rounded-full border-2 border-slate-900"
+                            src="https://i.pravatar.cc/100?u=11" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-slate-900"
+                            src="https://i.pravatar.cc/100?u=12" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-slate-900"
+                            src="https://i.pravatar.cc/100?u=13" alt="User">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-slate-900 bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white">
+                            +10k
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium">
+                        Junte-se a <span class="text-white font-bold">10,000+ entusiastas</span> já inscritos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Cursos Populares -->
+    <section class="mt-20 py-section-padding bg-surface-container-low dark:bg-slate-900 transition-colors px-8">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="font-headline-lg text-on-surface dark:text-white mb-4">Nossas <span
+                            class="text-blue-600 dark:text-blue-400">Escolas Participantes</span></h2>
+                    <p class="text-body-md text-on-surface-variant dark:text-slate-400">Explore os programas mais bem
+                        avaliados, escolhidos por milhares de alunos em todo o mundo para elevar suas habilidades.</p>
+                </div>
+                <button
+                    class="px-6 py-3 border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 rounded-xl font-button hover:bg-primary dark:hover:bg-blue-400 hover:text-white dark:hover:text-slate-950 transition-all">
+                    Explorar Todas as Escola
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card de Curso 1 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-[1.5rem] overflow-hidden border border-gray-100 dark:border-slate-700 shadow-[0px_4px_20px_rgba(0,86,179,0.08)] hover:shadow-xl transition-all group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Web Design" src="OIP.webp" />
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-label-bold text-blue-600 dark:text-blue-400">
+                            Impoz</div>
+                    </div>
+                    <div class="p-card-padding">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-1 text-orange-400">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-sm font-label-bold text-on-surface dark:text-slate-100">4.9</span>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-500">(2.5k
+                                    avaliações)</span>
+                            </div>
+
+                        </div>
+                        <h3
+                            class="text-lg font-headline-md mb-4 text-on-surface dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                            Instituto Médio Politécnico Zecidn</h3>
+                        <div
+                            class="flex items-center gap-4 text-on-surface-variant dark:text-slate-400 text-sm mb-6 border-b border-outline-variant dark:border-slate-700 pb-4">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                <span>24h 30m</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">menu_book</span>
+                                <span>12 Lições</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="Alex Rivers"
+                                        src="OBJECTIVO.jfif" />
+                                </div>
+                                <span class="text-sm font-label-bold dark:text-slate-200">Alex Rivers</span>
+                            </div>
+                            <button
+                                class="p-2 rounded-full bg-surface-container dark:bg-slate-700 text-blue-600 dark:text-blue-400 hover:bg-primary dark:hover:bg-blue-400 hover:text-white dark:hover:text-slate-950 transition-colors">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card de Curso 2 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-[1.5rem] overflow-hidden border border-gray-100 dark:border-slate-700 shadow-[0px_4px_20px_rgba(0,86,179,0.08)] hover:shadow-xl transition-all group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="UI/UX Design" src="OBJECTIVO.jfif" />
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-label-bold text-blue-600 dark:text-blue-400">
+                            Liceu 4 de Janeiro</div>
+                    </div>
+                    <div class="p-card-padding">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-1 text-orange-400">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-sm font-label-bold text-on-surface dark:text-slate-100">4.8</span>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-500">(1.8k
+                                    avaliações)</span>
+                            </div>
+
+                        </div>
+                        <h3
+                            class="text-lg font-headline-md mb-4 text-on-surface dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                            Instituto Médio Politécnico Zecidn</h3>
+                        <div
+                            class="flex items-center gap-4 text-on-surface-variant dark:text-slate-400 text-sm mb-6 border-b border-outline-variant dark:border-slate-700 pb-4">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                <span>18h 15m</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">menu_book</span>
+                                <span>10 Lições</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="Sarah Jenkins"
+                                        src="OBJECTIVO.jfif" />
+                                </div>
+                                <span class="text-sm font-label-bold dark:text-slate-200">Sarah Jenkins</span>
+                            </div>
+                            <button
+                                class="p-2 rounded-full bg-surface-container dark:bg-slate-700 text-blue-600 dark:text-blue-400 hover:bg-primary dark:hover:bg-blue-400 hover:text-white dark:hover:text-slate-950 transition-colors">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card de Curso 3 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-[1.5rem] overflow-hidden border border-gray-100 dark:border-slate-700 shadow-[0px_4px_20px_rgba(0,86,179,0.08)] hover:shadow-xl transition-all group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Data Science" src="OIP (1).webp" />
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-label-bold text-blue-600 dark:text-blue-400">
+                            Nossa Senhora de Fátima</div>
+                    </div>
+                    <div class="p-card-padding">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-1 text-orange-400">
+                                <span class="material-symbols-outlined text-sm"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-sm font-label-bold text-on-surface dark:text-slate-100">5.0</span>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-500">(3.2k
+                                    avaliações)</span>
+                            </div>
+
+                        </div>
+                        <h3
+                            class="text-lg font-headline-md mb-4 text-on-surface dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                            Instituto Médio Politécnico Zecidn</h3>
+                        <div
+                            class="flex items-center gap-4 text-on-surface-variant dark:text-slate-400 text-sm mb-6 border-b border-outline-variant dark:border-slate-700 pb-4">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                <span>32h 00m</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">menu_book</span>
+                                <span>15 Lições</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                    <img class="w-full h-full object-cover" data-alt="Michael Chen"
+                                        src="OBJECTIVO.jfif" />
+                                </div>
+                                <span class="text-sm font-label-bold dark:text-slate-200">Dr. Michael Chen</span>
+                            </div>
+                            <button
+                                class="p-2 rounded-full bg-surface-container dark:bg-slate-700 text-primary dark:text-purple-400 hover:bg-primary dark:hover:bg-purple-400 hover:text-white dark:hover:text-slate-950 transition-colors">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class=" py-16 px-4 bg-surface-container-low dark:bg-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-10 text-center md:text-left">
+                <h1 class="text-4xl font-medium text-neutral-800 dark:text-white">Principais realizadores</h1>
+                <p class="text-base/6 text-neutral-600 max-w-sm mt-2 mx-auto md:mx-0">Grandes realizadores sabem
+                    exatamente onde querem chegar. Define o teu objetivo e trabalha com foco.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[auto_1fr_1fr] gap-5">
+                <!-- Image Card - spans 2 rows -->
+                <div class="md:row-span-2 relative rounded-lg overflow-hidden mx-auto md:mx-0 w-80">
+                    <img src="1.jpeg" alt="Testimonial" class="w-full h-full object-cover object-top" />
+
+                    <div class="absolute bottom-0 left-0 right-0 bg-white/10 rounded-b-lg backdrop-blur-sm p-5">
+                        <div class="flex gap-1.5 mb-4">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                        </div>
+                        <span class="text-sm/5.5 text-blue-600">Ismael Romário</span>
+                        <p class="text-sm/5.5 text-blue-600">O crescimento acontece quando enfrentas desafios novos.</p>
+                    </div>
+                </div>
+
+                <!-- Card 1 -->
+                <div
+                    class="bg-white rounded-lg hover:shadow-sm transition-all duration-300 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1.5 mb-4">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                        </div>
+                        <p class="text-sm/5.5 text-neutral-600">Ambiente certo acelera resultados. Conecta-te com
+                            pessoas que te puxam para cima.</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-5">
+                        <img src="2.jpeg" alt="Cristofer Levin" class="size-11 rounded-full object-cover" />
+                        <div>
+                            <p class="text-sm font-medium text-neutral-800">Yolanda Jorge</p>
+                            <p class="text-sm text-neutral-500">Nossa Senhora de Fátima</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white rounded-lg hover:shadow-sm transition-all duration-300 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1.5 mb-4">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                        </div>
+                        <p class="text-sm/5.5 text-neutral-600">Ambiente certo acelera resultados. Conecta-te com
+                            pessoas que te puxam para cima.</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-5">
+                        <img src="3.jpeg" alt="Jason Kim" class="size-11 rounded-full object-cover" />
+                        <div>
+                            <p class="text-sm font-medium text-neutral-800">Venancio José</p>
+                            <p class="text-sm text-neutral-500">IPN/IMPOZ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white rounded-lg hover:shadow-sm transition-all duration-300 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1.5 mb-4">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                        </div>
+                        <p class="text-sm/5.5 text-neutral-600">Fazer um pouco todos os dias vale mais do que esperar
+                            pelo momento ideal.</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-5">
+                        <img src="realizador2.jpeg" alt="Michael Chen" class="size-11 rounded-full object-cover" />
+                        <div>
+                            <p class="text-sm font-medium text-neutral-800">Francisco Isaac</p>
+                            <p class="text-sm text-neutral-500">Liceu 4 de Janeiro</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="bg-white rounded-lg hover:shadow-sm transition-all duration-300 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1.5 mb-4">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.435.693c.299-.922 1.602-.922 1.902 0l1.294 3.982a1 1 0 0 0 .95.691h4.189c.968 0 1.371 1.24.588 1.81l-3.389 2.461a1 1 0 0 0-.363 1.118l1.294 3.983c.3.921-.755 1.687-1.539 1.118l-3.387-2.462a1 1 0 0 0-1.176 0L4.41 15.856c-.784.57-1.838-.197-1.539-1.118l1.294-3.983a1 1 0 0 0-.363-1.118L.414 7.175c-.784-.569-.38-1.809.588-1.809H5.19a1 1 0 0 0 .95-.69z"
+                                    fill="#ff8904" />
+                            </svg>
+                        </div>
+                        <p class="text-sm/5.5 text-neutral-600">Ninguém começa perfeito. O importante é dar o primeiro
+                            passo e evoluir no caminho.</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-5">
+                        <img src="gomes.jpeg" alt="Sofia Martinez" class="size-11 rounded-full object-cover" />
+                        <div>
+                            <p class="text-sm font-medium text-neutral-800">Osvaldo Gomes</p>
+                            <p class="text-sm text-neutral-500">Nicolau Gomes Spencer</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção FAQ (Perguntas Frequentes) Moderna -->
+    <section class="py-24 px-8 bg-white dark:bg-slate-950">
+        <div class="max-w-[800px] mx-auto ">
+
+            <div class="text-center mb-16">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold text-sm mb-4">
+                    SUPORTE E DÚVIDAS
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">Perguntas <span
+                        class="text-blue-600">Frequentes</span></h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-4">Tudo o que você precisa saber sobre o Festival de
+                    Informática de Malanje.</p>
+            </div>
+
+
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <details
+                    class="group border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900/50 transition-all duration-300 open:shadow-lg open:bg-white dark:open:bg-slate-900">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 pr-8">O que é o Festival de
+                            Informática de Malanje?</h4>
+                        <div
+                            class="flex-shrink-0 w-6 h-6 border-2 border-blue-600 dark:border-blue-400 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">add</span>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        É o maior evento tecnológico da província, focado em reunir estudantes, profissionais e
+                        entusiastas de TI para celebrar a inovação, compartilhar conhecimento e promover o talento
+                        digital local através de palestras, workshops e competições.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details
+                    class="group border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900/50 transition-all duration-300 open:shadow-lg open:bg-white dark:open:bg-slate-900">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 pr-8">Quem pode participar do
+                            festival?</h4>
+                        <div
+                            class="flex-shrink-0 w-6 h-6 border-2 border-blue-600 dark:border-blue-400 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">add</span>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        O festival é aberto a todos! Estudantes do ensino médio e superior, profissionais da área de TI,
+                        empreendedores digitais e qualquer pessoa interessada em tecnologia e inovação pode se
+                        inscrever.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details
+                    class="group border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900/50 transition-all duration-300 open:shadow-lg open:bg-white dark:open:bg-slate-900">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 pr-8">O evento é gratuito ou
+                            pago?</h4>
+                        <div
+                            class="flex-shrink-0 w-6 h-6 border-2 border-blue-600 dark:border-blue-400 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">add</span>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        A entrada para o festival principal é totalmente gratuita. No entanto, alguns workshops
+                        especializados podem exigir uma inscrição prévia devido ao limite de vagas. Fique atento à nossa
+                        agenda oficial.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details
+                    class="group border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900/50 transition-all duration-300 open:shadow-lg open:bg-white dark:open:bg-slate-900">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 pr-8">Como posso me inscrever
+                            para as competições?</h4>
+                        <div
+                            class="flex-shrink-0 w-6 h-6 border-2 border-blue-600 dark:border-blue-400 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">add</span>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        As inscrições são feitas diretamente aqui no site oficial. Basta clicar no botão "Inscreva-se
+                        Agora" e selecionar a modalidade (competidor, palestrante ou ouvinte) e preencher seus dados.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details
+                    class="group border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900/50 transition-all duration-300 open:shadow-lg open:bg-white dark:open:bg-slate-900">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 pr-8">Haverá certificados de
+                            participação?</h4>
+                        <div
+                            class="flex-shrink-0 w-6 h-6 border-2 border-blue-600 dark:border-blue-400 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">add</span>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Sim! Todos os participantes inscritos que confirmarem presença no evento receberão um
+                        certificado digital de participação reconhecido pelas instituições parceiras do festival.
+                    </div>
+                </details>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Ainda tem dúvidas? <a href="#"
+                        class="text-blue-600 font-bold hover:underline">Entre em contato com nossa equipe.</a></p>
+            </div>
+        </div>
+    </section>
+    <section class="py-section-padding px-8 bg-background dark:bg-slate-950">
+        <div
+            class="max-w-[1280px] mx-auto bg-primary dark:bg-purple-900/40 rounded-[2.5rem] p-12 md:p-20 relative overflow-hidden border border-transparent dark:border-purple-800/30">
+            <div
+                class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/10 to-transparent pointer-events-none">
+            </div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-headline-xl text-white mb-6">Torne-se um instrutor e compartilhe seu conhecimento
+                    </h2>
+                    <p class="text-body-lg text-white/80 mb-10">Junte-se a uma comunidade global de especialistas
+                        apaixonados por ensinar e ajudar outros a crescer. Alcance milhões de alunos em todo o mundo.
+                    </p>
+                    <button
+                        class="px-4 py-2 bg-white dark:bg-purple-400 text-primary dark:text-slate-950 rounded-full font-button text-lg hover:bg-secondary-fixed dark:hover:bg-purple-300 transition-colors active:scale-95 shadow-xl">Candidate-se
+                        Agora</button>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 rounded-full border-4 border-white/20 absolute -top-10 -right-10"></div>
+                        <div class="w-40 h-40 rounded-full border-4 border-white/10 absolute -bottom-10 -left-10"></div>
+                        <img class="w-72 h-72 rounded-full object-cover border-8 border-white dark:border-slate-800 shadow-2xl relative z-10"
+                            data-alt="Instrutora profissional falando com confiança" src="4.jpg" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Seção de Depoimentos -->
+    <section class="py-section-padding px-8  bg-slate-900 dark:bg-transparent">
+
+        <div class="bg-slate-900 dark:bg-transparent w-full flex flex-col items-center justify-center py-16 px-4">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-medium text-white mb-4">
+                    Depoimentos dos Participantes
+                </h1>
+                <p class="text-sm text-slate-200 max-w-md mx-auto">
+                    Depoimentos reais de pessoas que confiam no nosso trabalho.
+                </p>
+            </div>
+
+            <div class="relative w-full max-w-6xl overflow-hidden">
+                <div
+                    class="absolute top-0 left-0 right-0 h-32 bg-linear-to-b from-black to-transparent z-10 pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-black to-transparent z-10 pointer-events-none">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-[600px] overflow-hidden"
+                    id="columns-container">
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- Rodapé -->
+    <footer class="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-[1280px] mx-auto py-12 px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img class="w-10 md:w-14" src="logo2.png" alt="Logo">
+                    </div>
+                    <p class="text-sm font-body-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Capacitando alunos em todo o mundo através da educação digital inovadora. Comece sua jornada
+                        hoje e desbloqueie seu verdadeiro potencial.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+                    <div>
+                        <h4 class="font-label-bold text-on-surface dark:text-slate-200 mb-4">Plataforma</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Cursos</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Professores</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Preços</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors" href="#">App
+                                    Móvel</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-on-surface dark:text-slate-200 mb-4">Suporte</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Central de Ajuda</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Carreiras</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Contato</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-on-surface dark:text-slate-200 mb-4">Legal</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Política de Privacidade</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Termos de Serviço</a></li>
+                            <li><a class="hover:text-primary dark:hover:text-purple-400 transition-colors"
+                                    href="#">Política de Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="flex flex-col md:flex-row justify-between items-center gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <p class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400">© 2026 Festival de informática
+                    Educacional. Todos os direitos reservados.</p>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-primary dark:hover:text-purple-400 hover:border-primary dark:hover:border-purple-400 transition-all"
+                        href="#">
+                        <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            const body = document.body;
+
+            menu.classList.toggle('active');
+
+            if (menu.classList.contains('active')) {
+                icon.textContent = 'close';
+                body.style.overflow = 'hidden';
+            } else {
+                icon.textContent = 'menu';
+                body.style.overflow = '';
+            }
+        }
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                const icon = document.getElementById('menu-icon');
+                const body = document.body;
+
+                menu.classList.remove('active');
+                icon.textContent = 'menu';
+                body.style.overflow = '';
+            });
+        });
+
+
+        const testimonials = [
+            { id: 1, description: "Para mim, o festival escolar de informatica significa uma grande oportunidade de crescer e se divertir Fiz muitos novos amigos e vivi uma oportunidade sem igual.", image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200", name: "Mawete", company: "Estudante" },
+            { id: 2, description: " Para mim foi um evento muito bonito. cheguei aqui em Malanje vindo de Luanda e foi uma experiência muito positiva Ao Governo Provincial de Malanje e o Gabinete Provincial da Educação o nosso muito obrigado pela oportunidade e hospitalidade ", image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200", name: "Natasha Cabral", company: "Estudante" },
+            { id: 3, description: "Tem sido incrivel, participei da segunda e terceira edição, e vejo que cada ano que passa o FEI continua se tornando mais atrativo.", image: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60", name: "Benvinda", company: "Estudante" },
+            { id: 4, description: "Gosto muito do festival e já estou ansiosa pela próxima edição. Que essa equipa organizadora continue a trabalhar com forte determinação para nossa alegria.", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&h=100&auto=format&fit=crop", name: "Rosa Marçal", company: "Estudante" },
+            { id: 5, description: "O FEI foi muito, e o que mais me chamou atenção foram os projetos dos outros alunos - a criatividade e o nível de inovação estavam lá. Foi inspirador ver o que os alunos criaram.Levei aprendizados e muita inspiração para os meus próprios projetos", image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60", name: "Bernarda Texeira", company: "IPNK- Luanda" },
+            { id: 6, description: "Um evento que abriu a minha mente para novas oportunidades na tecnologia.", image: "https://images.unsplash.com/photo-1701615004837-40d8573b6652?q=80&w=200", name: "Emily Karter", company: "Stripe" },
+            { id: 7, description: "Aprendi mais em um dia aqui do que em semanas de estudo.", image: "https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/userImage/userImage1.png", name: "Christofer Levin", company: "Deloitte" },
+            { id: 8, description: "Conexões incríveis e muito conhecimento prático.", image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200", name: "Alex Turner", company: "Vercel" },
+            { id: 9, description: "Um verdadeiro impulso para quem quer crescer na área de TI. ", image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200", name: "Harry Peter", company: "Amazon" }
+        ];
+
+        const columns = [
+            { start: 0, end: 3, className: "animate-scroll-up-1" },
+            { start: 3, end: 6, className: "hidden md:block animate-scroll-up-2" },
+            { start: 6, end: 9, className: "hidden lg:block animate-scroll-up-3" }
+        ];
+
+        function renderCard(testimonial, index, colIndex) {
+            return `
+            <div key="col${colIndex}-${testimonial.id}-${index}" class="bg-linear-to-b from-[#020204] to-[#191130] border border-slate-800 rounded-xl p-6 mb-4 hover:border-slate-700 transition-all duration-300">
+                <div class="mb-5">
+                    <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 13.056c.464 0 .91-.131 1.237-.364.329-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88C7.91 6.97 7.464 6.838 7 6.838c-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.513-.879.328-.233.773-.364 1.237-.364.232 0 .455-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.619-.181c-1.392 0-2.728.393-3.712 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.513.88.328.233.773.364 1.237.364zm9.83 0c.465 0 .91-.131 1.238-.364.328-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88-.328-.233-.773-.364-1.237-.364-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.512-.879.329-.233.774-.364 1.238-.364.232 0 .454-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.62-.181c-1.391 0-2.727.393-3.711 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.512.88.329.233.774.364 1.238.364z"/>
+                        </g>
+                    </svg>
+                </div>
+                <p class="text-sm text-slate-400 mb-5 leading-relaxed">
+                    ${testimonial.description}
+                </p>
+                <div class="flex items-center gap-3">
+                    <img src="${testimonial.image}" alt="${testimonial.name}" class="size-9 rounded-full border border-slate-800" />
+                    <div>
+                        <p class="text-sm text-slate-300">${testimonial.name}</p>
+                        <p class="text-sm text-slate-500">${testimonial.company}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        }
+
+        const columnsContainer = document.getElementById('columns-container');
+
+        columns.forEach((col, colIndex) => {
+            const columnDiv = document.createElement('div');
+            columnDiv.className = col.className;
+
+            const columnTestimonials = [...testimonials.slice(col.start, col.end), ...testimonials.slice(col.start, col.end)];
+            columnDiv.innerHTML = columnTestimonials.map((testimonial, index) =>
+                renderCard(testimonial, index, colIndex)
+            ).join('');
+
+            columnsContainer.appendChild(columnDiv);
+        });
+    </script>
+</body>
+
+</html>
